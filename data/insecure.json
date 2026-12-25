@@ -1,0 +1,16 @@
+{
+  "comment": "SYNTHETIC insecure example — every rule should fire. Not a real environment.",
+  "resources": [
+    {"type": "aws_s3_bucket", "name": "public-data",
+     "attrs": {"acl": "public-read", "block_public_acls": false}},
+    {"type": "aws_db_instance", "name": "prod-db",
+     "attrs": {"encrypted": false, "publicly_accessible": true}},
+    {"type": "aws_security_group", "name": "bastion-sg",
+     "attrs": {"ingress": [{"cidr": "0.0.0.0/0", "from_port": 22, "protocol": "tcp"}]}},
+    {"type": "aws_iam_policy", "name": "admin-wildcard",
+     "attrs": {"actions": ["*"], "resources": ["*"]}},
+    {"type": "aws_iam_user", "name": "svc-account", "attrs": {"mfa_enabled": false}},
+    {"type": "aws_cloudtrail", "name": "main-trail", "attrs": {"enabled": false}},
+    {"type": "aws_kms_key", "name": "data-key", "attrs": {"rotation_enabled": false}}
+  ]
+}

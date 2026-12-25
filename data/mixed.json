@@ -1,0 +1,12 @@
+{
+  "comment": "SYNTHETIC mixed example — mostly compliant, two issues (open non-admin port, missing tags).",
+  "resources": [
+    {"type": "aws_s3_bucket", "name": "logs-archive",
+     "attrs": {"block_public_acls": true, "server_side_encryption": "aws:s3",
+               "tags": {"owner": "platform", "env": "lab"}}},
+    {"type": "aws_security_group", "name": "web-sg",
+     "attrs": {"ingress": [{"cidr": "0.0.0.0/0", "from_port": 443, "protocol": "tcp"}],
+               "tags": {"owner": "platform", "env": "lab"}}},
+    {"type": "aws_ebs_volume", "name": "data-vol", "attrs": {"encrypted": true}}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "comment": "SYNTHETIC compliant example — no rule should fire.",
+  "resources": [
+    {"type": "aws_s3_bucket", "name": "secure-data",
+     "attrs": {"block_public_acls": true, "server_side_encryption": "aws:kms",
+               "tags": {"owner": "platform", "env": "lab"}}},
+    {"type": "aws_db_instance", "name": "app-db",
+     "attrs": {"encrypted": true, "publicly_accessible": false,
+               "tags": {"owner": "platform", "env": "lab"}}},
+    {"type": "aws_security_group", "name": "app-sg",
+     "attrs": {"ingress": [{"cidr": "10.0.0.0/16", "from_port": 443, "protocol": "tcp"}],
+               "tags": {"owner": "platform", "env": "lab"}}},
+    {"type": "aws_iam_policy", "name": "scoped-read",
+     "attrs": {"actions": ["s3:GetObject"], "resources": ["arn:aws:s3:::secure-data/*"],
+               "tags": {"owner": "platform", "env": "lab"}}},
+    {"type": "aws_iam_user", "name": "operator", "attrs": {"mfa_enabled": true, "tags": {"owner": "platform"}}},
+    {"type": "aws_cloudtrail", "name": "main-trail", "attrs": {"enabled": true, "tags": {"owner": "platform"}}},
+    {"type": "aws_kms_key", "name": "data-key", "attrs": {"rotation_enabled": true, "tags": {"owner": "platform"}}}
+  ]
+}
