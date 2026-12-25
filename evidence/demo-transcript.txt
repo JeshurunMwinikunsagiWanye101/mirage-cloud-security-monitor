@@ -1,0 +1,10 @@
+Mirage Cloud Security Monitor — demonstration (synthetic offline configs)
+
+LOGIN analyst -> HTTP 200
+IMPORT insecure.json: score=0/100 findings=17 by_severity={"HIGH": 3, "MEDIUM": 5, "LOW": 8, "CRITICAL": 1}
+IMPORT compliant.json: score=100/100 findings=0 by_severity={}
+IMPORT mixed.json: score=89/100 findings=2 by_severity={"MEDIUM": 1, "LOW": 1}
+REMEDIATION finding #1 -> REMEDIATED -> VERIFIED
+STATS {"assessments": 3, "findings": 19, "average_posture_score": 63.0, "by_severity": {"CRITICAL": 1, "HIGH": 3, "LOW": 9, "MEDIUM": 6}, "note": "Synthetic offline evaluation only; not a provider compliance certification."}
+REPORT written: evidence/sample-posture-report.md (4208 chars)
+DASHBOARD GET / -> HTTP 200 contains_table=True
