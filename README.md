@@ -39,6 +39,12 @@ python scripts/run_demo.py
 ```
 Evidence: [evidence/demo-transcript.txt](evidence/demo-transcript.txt) · [evidence/sample-posture-report.md](evidence/sample-posture-report.md)
 
+### Screenshot — posture dashboard (synthetic imports)
+
+![Cloud Security Monitor dashboard — posture scores 0 (insecure), 89 (mixed) and 100 (compliant) for the three synthetic imports](docs/screenshots/dashboard.png)
+
+*Genuine capture from the running application after importing the bundled synthetic configurations.*
+
 ## Testing
 `python -m pytest -q` — results in `evidence/test-results.txt` (regenerated at final verification).
 
