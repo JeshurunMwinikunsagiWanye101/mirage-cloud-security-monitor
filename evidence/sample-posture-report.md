@@ -1,7 +1,7 @@
 # Cloud Security Posture Report — Synthetic import — insecure.json
 
 - Source: insecure.json | Resources evaluated: 7
-- Posture score: 0/100 | Created: 2026-12-27T01:10:24Z
+- Posture score: 0/100 | Created: 2026-12-27T01:56:33Z
 
 ## Findings (offline synthetic evaluation)
 - [HIGH] S3_PUBLIC: S3 bucket is publicly accessible (aws_s3_bucket.public-data, status=VERIFIED)
