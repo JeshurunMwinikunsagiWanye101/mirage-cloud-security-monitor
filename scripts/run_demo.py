@@ -15,11 +15,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import os
+
 from fastapi.testclient import TestClient
 
 from cloud_monitor.app import create_app
 from cloud_monitor.config import Settings
 
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
 
 def main() -> int:
     evidence = ROOT / "evidence"
@@ -35,8 +49,8 @@ def main() -> int:
         fastapi_app = create_app(settings)
         client = TestClient(fastapi_app)
         login = client.post("/api/auth/login", json={"username": "analyst",
-                                                     "password": "MirageAnalyst!2026"})
-        assert login.status_code == 200, login.text
+                                                     "password": _DEMO_PASSWORDS["analyst"]})
+        _require(login.status_code == 200, login.text)
         headers = {"Authorization": f"Bearer {login.json()['access_token']}"}
         log("LOGIN analyst -> HTTP 200")
 
@@ -45,7 +59,7 @@ def main() -> int:
             config = json.loads((ROOT / "data" / fname).read_text(encoding="utf-8"))
             resp = client.post("/api/assessments/import", headers=headers, json={
                 "name": f"Synthetic import — {fname}", "source_name": fname, "config": config})
-            assert resp.status_code == 201, resp.text
+            _require(resp.status_code == 201, resp.text)
             body = resp.json()
             assessment = body["assessment"]
             if first_assessment is None:
@@ -58,14 +72,14 @@ def main() -> int:
         for status in ("REMEDIATED", "VERIFIED"):
             r = client.post(f"/api/findings/{finding_id}/transition",
                             json={"status": status}, headers=headers)
-            assert r.status_code == 200, r.text
+            _require(r.status_code == 200, r.text)
         log(f"REMEDIATION finding #{finding_id} -> REMEDIATED -> VERIFIED")
 
         stats = client.get("/api/stats", headers=headers)
         log(f"STATS {json.dumps(stats.json())}")
 
         report = client.get(f"/api/assessments/{first_assessment}/report", headers=headers)
-        assert report.status_code == 200
+        _require(report.status_code == 200, "demo check failed")
         (evidence / "sample-posture-report.md").write_text(report.text, encoding="utf-8")
         log(f"REPORT written: evidence/sample-posture-report.md ({len(report.text)} chars)")
 
