@@ -1,5 +1,7 @@
 # Mirage Cloud Security Posture and Compliance Monitor
 
+[![CI](https://github.com/JeshurunMwinikunsagiWanye101/mirage-cloud-security-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/JeshurunMwinikunsagiWanye101/mirage-cloud-security-monitor/actions/workflows/ci.yml)
+
 **Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security**
 
 Status: **Complete — tested locally (see Testing)**
